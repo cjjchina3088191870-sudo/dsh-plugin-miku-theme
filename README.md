@@ -4,6 +4,10 @@
 
 ## 主题预览
 
+**若纳瓦 · 赤月环庭（本地版预览）**。公开安装包包含下方三款主题。
+
+![若纳瓦本地版桌面首页，赤月背景与发光水晶](preview/ronova/cover.webp)
+
 | 玫瑰女王 · 浅色 | 玫瑰女王 · 深色 |
 | --- | --- |
 | ![玫瑰女王浅色](preview/rose-light.webp) | ![玫瑰女王深色](preview/rose-dark.webp) |
@@ -29,7 +33,7 @@
 
 ## 安装与使用
 
-适配 DSH 0.2.2-rc.1。安装套装：
+支持 DSH 0.2.2 RC，并已在 DSH 0.3.0-rc.2 和 0.3.0-rc.4 验证。安装套装：
 
 ```sh
 dsh plugin --profile web add dsh-plugin-miku-theme
