@@ -26,6 +26,7 @@
     preserves Menu/Popover anchoring and focus return, while remaining inert to
     pointer interaction. Only the proxy is visible and keyboard tabbable. */
  body[data-dsh-ekko-skirk][data-skirk-desktop-navigation] [data-skirk-frame] [data-skirk-popup-anchor]{display:block!important;position:fixed!important;inset:auto!important;left:var(--skirk-anchor-x)!important;top:var(--skirk-anchor-y)!important;width:var(--skirk-anchor-w)!important;height:var(--skirk-anchor-h)!important;min-width:0!important;max-width:none!important;visibility:visible!important;opacity:.001!important;pointer-events:none!important;z-index:72!important;transform:none!important;}
+ body[data-dsh-ekko-skirk][data-skirk-desktop-navigation] [data-skirk-frame] [data-skirk-popup-anchor] [data-skirk-popup-trigger]{display:block!important;visibility:visible!important;width:100%;height:100%;}
  .skirk-session-strip{position:relative;z-index:3;display:flex;flex:none;box-sizing:border-box;align-items:center;gap:16px;height:42px;min-width:0;padding:0 20px;background:#191c36d9;border-bottom:1px solid #6d709353;backdrop-filter:blur(14px);color:#c4c5df;font:12px/1.4 var(--ds-font-family,system-ui);}
  .skirk-session-strip[hidden]{display:none;}
  .skirk-session-strip-label{flex:none;color:#aaaecb;letter-spacing:.08em;}

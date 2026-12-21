@@ -38,6 +38,29 @@ test('phone viewport leaves shared mobile navigation and native sidebar intact',
  const dom=fixture(),w=dom.window;w.innerWidth=390;const nav=createSkirkNavigation({document:w.document});nav.sync(w.document.querySelector('main'));assert.equal(w.document.querySelector('.skirk-desktop-rail'),null);assert.equal(w.document.querySelector('[data-skirk-session-drawer]'),null);nav.dispose();w.close();
 });
 
+test('portaled navigation menus move the native CSS anchor and restore it on close',()=>{
+ const dom=fixture(),doc=dom.window.document;
+ const trigger=doc.querySelector('[aria-label="更多"]');
+ const menuAnchor=doc.createElement('span');
+ menuAnchor.style.setProperty('anchor-name','--native-menu');
+ trigger.before(menuAnchor);
+ menuAnchor.append(trigger);
+ trigger.addEventListener('click',()=>trigger.setAttribute('aria-expanded','true'));
+ const nav=createSkirkNavigation({document:doc});
+ nav.sync();
+ doc.querySelector('.skirk-rail-button[data-action="panel:更多"]').click();
+ nav.sync();
+ assert.ok(menuAnchor.hasAttribute('data-skirk-popup-anchor'));
+ assert.ok(trigger.hasAttribute('data-skirk-popup-trigger'));
+ trigger.setAttribute('aria-expanded','false');
+ nav.sync();
+ assert.equal(menuAnchor.hasAttribute('data-skirk-popup-anchor'),false);
+ assert.equal(trigger.hasAttribute('data-skirk-popup-trigger'),false);
+ assert.equal(menuAnchor.style.getPropertyValue('anchor-name'),'--native-menu');
+ nav.dispose();
+ dom.window.close();
+});
+
 test('header tabs follow the real new draft and selected session, and workspace delegates to its native picker',()=>{
  const dom=fixture(),w=dom.window,doc=w.document,center=doc.querySelector('main'),root=doc.querySelector('[data-phase]');
  const nav=createSkirkNavigation({document:doc,assets:{plus:'plus.svg',settings:'settings.svg',layers:'layers.svg',chevron:'chevron.svg'}});

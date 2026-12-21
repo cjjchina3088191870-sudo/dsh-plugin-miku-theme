@@ -21,16 +21,18 @@ export function createSkirkNavigation({document:doc=document,layout,assets={}}={
  function closeDrawer({focus=false}={}){open=false;body.dataset.skirkDrawer='false';if(focus)buttons.get('menu')?.button.focus();}
  function releaseAnchor({focus=false}={}){
   if(!anchor)return;const previous=anchor;anchor=null;
-  restore(previous.target);for(const node of previous.paths||[])restore(node);restore(body);
-  for(const name of ['--skirk-anchor-x','--skirk-anchor-y','--skirk-anchor-w','--skirk-anchor-h'])previous.target.style.removeProperty(name);
+  restore(previous.target);restore(previous.anchorElement);for(const node of previous.paths)restore(node);restore(body);
+  for(const name of ['--skirk-anchor-x','--skirk-anchor-y','--skirk-anchor-w','--skirk-anchor-h'])previous.anchorElement.style.removeProperty(name);
   if(focus&&previous.proxy.isConnected)previous.proxy.focus();
  }
  function anchorNative(target,proxy){
   releaseAnchor();const r=proxy.getBoundingClientRect();mark(body,'data-skirk-proxy-popup');
-  mark(target,'data-skirk-popup-anchor');mark(target,'tabindex','-1');
-  for(const[name,value]of Object.entries({'--skirk-anchor-x':r.left+'px','--skirk-anchor-y':r.top+'px','--skirk-anchor-w':r.width+'px','--skirk-anchor-h':r.height+'px'}))target.style.setProperty(name,value);
+  // DSH's Menu can anchor to its wrapper, while workspace pickers anchor to the button.
+  const anchorElement=target.closest('[style*="anchor-name"]')??target;
+  mark(anchorElement,'data-skirk-popup-anchor');mark(target,'data-skirk-popup-trigger');mark(target,'tabindex','-1');
+  for(const[name,value]of Object.entries({'--skirk-anchor-x':r.left+'px','--skirk-anchor-y':r.top+'px','--skirk-anchor-w':r.width+'px','--skirk-anchor-h':r.height+'px'}))anchorElement.style.setProperty(name,value);
   const paths=[];for(let node=target.parentElement;node&&node!==sidebar;node=node.parentElement){if(node.matches('nav[class*="_panelList"],[class*="_foot"]')){mark(node,'data-skirk-anchor-container');paths.push(node);}}
-  anchor={target,proxy,paths,wasExpanded:false};
+  anchor={target,anchorElement,proxy,paths,wasExpanded:false};
  }
  function activate(key,proxy){
   if(key==='menu'){open=!open;body.dataset.skirkDrawer=String(open);sync(center);return;}

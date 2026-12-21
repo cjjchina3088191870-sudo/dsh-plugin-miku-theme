@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-miku-theme",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "DeepSeek Harness 初音未来、玫瑰女王与丝柯克三主题套装，内置统一主题管理、手机布局及电脑与手机独立启动视频上传",
   "type": "module",
   "main": "./lib/index.js",
@@ -39,7 +39,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.2-rc.1 <0.3.1-0"
+    "@deepseek-ai/dsh": ">=0.2.2-rc.1 <0.3.0-0 || >=0.2.3-alpha.2 <0.3.0-0 || >=0.3.0-rc.2 <0.3.1-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh": {
